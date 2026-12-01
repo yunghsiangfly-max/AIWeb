@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>左側選單</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, "Microsoft JhengHei", sans-serif;
+      background-color: #1e293b;
+    }
+
+    .sidebar {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #1e293b;
+      padding: 20px 12px;
+    }
+
+    .sidebar-title {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 10px 15px 25px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu-item {
+      margin-bottom: 5px;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      color: #cbd5e1;
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .menu-link:hover,
+    .menu-link.active {
+      background-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .icon {
+      width: 22px;
+      text-align: center;
+    }
+
+    .arrow {
+      margin-left: auto;
+      transition: transform 0.2s;
+    }
+
+    .menu-item.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .submenu {
+      list-style: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .menu-item.open .submenu {
+      max-height: 300px;
+    }
+
+    .submenu a {
+      display: block;
+      padding: 12px 15px 12px 49px;
+      color: #94a3b8;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .submenu a:hover,
+    .submenu a.active {
+      background-color: #334155;
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-title">管理選單</div>
+
+    <ul class="menu">
+
+      <li class="menu-item">
+        <a href="https://taiwan-star-archive.lovable.app/" target="contentFrame" class="menu-link active">
+          <span class="icon">🏠</span>
+          <span>首頁 (預設網頁)</span>
+        </a>
+      </li>
+
+      <li class="menu-item has-submenu">
+        <a href="#" class="menu-link submenu-toggle">
+          <span class="icon">📁</span>
+          <span>外部資源</span>
+          <span class="arrow">⌄</span>
+        </a>
+
+        <ul class="submenu">
+          <li><a href="https://zh.wikipedia.org/" target="contentFrame">維基百科</a></li>
+          <li><a href="https://www.uch.edu.tw/" target="contentFrame">健行科技大學</a></li>
+        </ul>
+      </li>
+
+      <li class="menu-item">
+        <a href="https://notebook.google.com/notebook/d5526f15-8ba4-48fc-be09-3e014f4a6f53" target="contentFrame" class="menu-link">
+          <span class="icon">📝</span>
+          <span>成績查詢</span>
+        </a>
+      </li>
+
+    </ul>
+  </aside>
+
+  <script>
+    // 子選單展開收合邏輯
+    document.querySelectorAll(".submenu-toggle").forEach(item => {
+      item.addEventListener("click", function (event) {
+        event.preventDefault();
+        const parent = this.closest(".menu-item");
+        parent.classList.toggle("open");
+      });
+    });
+
+    // 點擊選單切換 active 狀態
+    document.querySelectorAll(".menu-link, .submenu a").forEach(item => {
+      item.addEventListener("click", function (event) {
+        if (this.getAttribute("href") === "#") {
+          return;
+        }
+
+        document.querySelectorAll(".menu-link, .submenu a")
+          .forEach(link => link.classList.remove("active"));
+
+        this.classList.add("active");
+      });
+    });
+  </script>
+
+</body>
+</html>
