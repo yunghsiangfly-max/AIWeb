@@ -8,7 +8,15 @@
             "type": "editor-browser",
             "request": "launch",
             "name": "Open index.html",
-            "url": "file:///d%3A/B11413008-1201%E5%B0%88%E6%A1%88/index.html"
+            "url": "file:///d%3A/B11413008-1201%E5%B0%88%E6%A1%88/index.html",
+            "skipFiles": [
+                "<node_internals>/**",
+                "**/resources/app/out/**"
+            ],
+            "resolveSourceMapLocations": [
+                "${workspaceFolder}/**",
+                "!**/node_modules/**"
+            ]
         }
     ]
 }
